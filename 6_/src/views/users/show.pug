@@ -1,0 +1,13 @@
+extends ../layout/page.pug
+
+block content
+  .card.shadow-sm(style="max-width: 540px;")
+    .card-body
+      h1.card-title.h4.mb-3= user.username
+      p.card-text.mb-2
+        strong ID:
+        |  #{user.id}
+      p.card-text.mb-4
+        strong Email:
+        |  #{user.email}
+      a.btn.btn-secondary(href="/users") Назад к списку
