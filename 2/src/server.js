@@ -9,7 +9,13 @@ export default () => {
   const app = fastify();
 
   // BEGIN (write your solution here)
+  app.get("/phones", () => {
+    return data.phones;
+  });
 
+  app.get("/domains", () => {
+    return data.domains;
+  });
   // END
 
   return app;
