@@ -1,0 +1,17 @@
+doctype html
+html
+  head
+    title My Site
+  body
+    //- Блок вывода флеш-сообщений
+    if messages
+      if messages.success && messages.success.length > 0
+        div(style="color: green; padding: 10px; border: 1px solid green; margin-bottom: 10px;")
+          each msg in messages.success
+            p= msg
+      if messages.error && messages.error.length > 0
+        div(style="color: red; padding: 10px; border: 1px solid red; margin-bottom: 10px;")
+          each msg in messages.error
+            p= msg
+
+    block content

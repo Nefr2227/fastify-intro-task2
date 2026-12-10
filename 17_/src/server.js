@@ -24,7 +24,19 @@ export default async () => {
   await app.register(flash);
 
   // BEGIN (write your solution here)
+  await app.register(flash);
 
+  // BEGIN (write your solution here)
+  app.decorateReply("render", function (viewPath, data = {}) {
+    const flashMessages = this.flash();
+    return this.view(viewPath, { ...data, flash: flashMessages });
+  });
+  // END
+
+  app.get("/", (req, res) => {
+    const { username } = req.session;
+    res.render("src/views/index", { username });
+  });
   // END
 
   app.get("/", (req, res) => {
