@@ -1,0 +1,10 @@
+extends ../layout/page.pug
+
+block content
+  h1 Пользователи
+
+  if users && users.length > 0
+    ul
+      each user in users
+        li
+          a(href=route("user", { id: user.id }))= user.username
