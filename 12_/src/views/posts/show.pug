@@ -1,0 +1,11 @@
+extends ../layout/page.pug
+
+block content
+  article.card.shadow-sm.mb-4
+    .card-body
+      h1.card-title.h3.mb-3= post.title
+      p.card-text= post.body
+
+  .d-flex.gap-2
+    a.btn.btn-primary(href=`/posts/${post.id}/edit`) Редактировать
+    a.btn.btn-secondary(href="/posts") Назад к списку

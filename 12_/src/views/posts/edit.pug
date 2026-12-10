@@ -1,0 +1,20 @@
+extends ../layout/page.pug
+
+block content
+  h1.h3.mb-4 Редактирование поста
+
+  if errors && errors.length > 0
+    ul.alert.alert-danger
+      each error in errors
+        li= error
+
+  form(action=`/posts/${post.id}` method="post")
+    div.mb-3
+      label.form-label
+        | Название
+        input.form-control(type="text" name="title" value=post.title)
+    div.mb-3
+      label.form-label
+        | Текст
+        textarea.form-control(name="body")= post.body
+    button.btn.btn-primary(type="submit") Сохранить

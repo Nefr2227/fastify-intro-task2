@@ -1,0 +1,21 @@
+extends ../layout/page.pug
+
+block content
+  h1.h3.mb-4 Посты
+
+  if posts.length > 0
+    ul.list-group.mb-4
+      each post in posts
+        li.list-group-item
+          a(href=`/posts/${post.id}`)= post.title
+  else
+    p.text-muted Постов на этой странице нет.
+
+  nav(aria-label="Навигация по страницам")
+    ul.pagination
+      li.page-item
+        a.page-link(href=`/posts?page=${prevPage}`) Назад
+      li.page-item.disabled
+        span.page-link= `Страница ${page}`
+      li.page-item
+        a.page-link(href=`/posts?page=${nextPage}`) Вперёд
