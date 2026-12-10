@@ -1,0 +1,20 @@
+extends ../layout/page.pug
+
+block content
+  h1.h3.mb-4 Новая статья
+
+  if errors && errors.length > 0
+    ul.alert.alert-danger
+      each error in errors
+        li= error
+
+  form(action="/articles" method="post")
+    div
+      label
+        | Название
+        input(type="text" name="title" value=data && data.title)
+    div
+      label
+        | Текст
+        textarea(name="text")= data && data.text
+    input(type="submit" value="Создать")
